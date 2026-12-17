@@ -26,6 +26,6 @@ npm run preview
 
 - `src/pages/index.astro` holds the content and the page script.
 - `src/styles/global.css` holds all styles and design tokens.
-- `public/` is served as-is. It also hosts the live demos (`/hero-association/`, `/grantsnotes/`) and the
+- `public/` is served as-is. It also hosts the live GrantsNotes demo (`/grantsnotes/`) and the
   presentations (`/presentations/`).
 - `public/sw.js` replaces the old Gatsby offline service worker so returning visitors don't get the cached old site.

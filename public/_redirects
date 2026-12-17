@@ -1,2 +1,3 @@
-# Single-page apps hosted under public/ (deep links and refreshes)
-/hero-association/*  /hero-association/index.html  200
+# Hero Association was retired from this site. Send old links home.
+/hero-association   /  302
+/hero-association/* /  302
