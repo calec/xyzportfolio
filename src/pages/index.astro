@@ -1,0 +1,244 @@
+---
+import Base from "../layouts/Base.astro"
+---
+
+<Base>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap">
+  <div class="grid mast">
+    <div class="c1 cap">Cale Corwin</div>
+    <div class="c2 cap mute">Product manager</div>
+    <div class="c3 cap mute">cale.xyz</div>
+    <nav aria-label="Sections">
+      <ul class="cap">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero" aria-label="Introduction">
+      <div class="stage" id="stage">
+        <div class="guides" aria-hidden="true" id="guides"></div>
+        <span class="disc" id="disc" aria-hidden="true"></span>
+        <h1 class="lines" id="lines">
+          <span class="line" data-dir="1">Cale</span>
+          <span class="line" data-dir="-1">Corwin<span class="dot">.</span></span>
+          <span class="line small" data-dir="1">Product manager</span>
+        </h1>
+      </div>
+      <div class="grid hero-foot">
+        <p class="lede">I find the one decision a product hinges on, make it clearly, and build everything else around it.</p>
+        <div class="readout cap mute" aria-hidden="true">
+          Set on <b id="ro-col">col 01</b> / 12
+          <span class="hint" id="ro-hint">Move across the page to re-set the type</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block about" id="about" aria-labelledby="about-h">
+      <div class="grid shead">
+        <p class="num" aria-hidden="true"><span>01</span></p>
+        <h2 id="about-h">About</h2>
+        <p class="cap mute">Position</p>
+      </div>
+      <div class="grid">
+        <div class="body">
+          <p>I'm a product manager. I like problems that look messy from the outside and turn out to have a simple shape once you sit with them long enough.</p>
+          <p>Most of my work is choosing what not to build, then sweating the details of what's left until it feels obvious. Comfortable with modern tooling, AI included.</p>
+        </div>
+        <aside aria-label="Working principles">
+          <ul>
+            <li><span>Fewer, sharper decisions</span><span>i</span></li>
+            <li><span>Details people feel</span><span>ii</span></li>
+            <li><span>Ship, then listen</span><span>iii</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block work" id="work" aria-labelledby="work-h">
+      <div class="grid shead">
+        <p class="num" aria-hidden="true"><span>02</span></p>
+        <h2 id="work-h">Selected work</h2>
+        <p class="cap mute">Three of many, anonymized</p>
+      </div>
+      <ol>
+        <li class="item grid">
+          <span class="idx" aria-hidden="true">A</span>
+          <h3>One process, one product</h3>
+          <p>An operation spread across a patchwork of tools and hand-offs, folded into a single product that the people doing the work chose to use.</p>
+          <span class="more cap mute">In conversation</span>
+        </li>
+        <li class="item grid">
+          <span class="idx" aria-hidden="true">B</span>
+          <h3>A shared standard for partners</h3>
+          <p>Every outside partner used to connect a different way. A common integration standard turned joining the platform into a known path rather than a project.</p>
+          <span class="more cap mute">In conversation</span>
+        </li>
+        <li class="item grid">
+          <span class="idx" aria-hidden="true">C</span>
+          <h3>Prototype to steady launch</h3>
+          <p>A new product, from the first rough prototype to a launch that held up. The interesting part is what we left out.</p>
+          <span class="more cap mute">In conversation</span>
+        </li>
+      </ol>
+      <p class="note cap mute">The details are better told than written. Ask me.</p>
+    </section>
+
+    <section class="block projects" id="projects" aria-labelledby="projects-h">
+      <div class="grid shead">
+        <p class="num" aria-hidden="true"><span>03</span></p>
+        <h2 id="projects-h">Side projects</h2>
+        <p class="cap mute">Built for fun, live now</p>
+      </div>
+      <div class="grid">
+        <a href="/hero-association/">
+          <span class="proj-top cap"><span>Fitness</span><span class="mute">P/1</span></span>
+          <span class="proj-name">Hero Association</span>
+          <span class="proj-desc">A fitness tracker built around one daily challenge, with streaks and a rivals leaderboard.</span>
+          <span class="proj-go">Open Hero Association <span class="arr" aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a href="/grantsnotes/">
+          <span class="proj-top cap"><span>Notes</span><span class="mute">P/2</span></span>
+          <span class="proj-name">Grants&shy;Notes</span>
+          <span class="proj-desc">A collaborative rich-text notes app that runs entirely in the browser.</span>
+          <span class="proj-go">Open GrantsNotes <span class="arr" aria-hidden="true">&rarr;</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block contact" id="contact" aria-labelledby="contact-h">
+      <div class="grid shead">
+        <p class="num" aria-hidden="true"><span>04</span></p>
+        <h2 id="contact-h">Contact</h2>
+        <p class="cap mute">Open to product roles</p>
+      </div>
+      <div class="grid">
+        <p class="big">Let's<br>talk<em>.</em></p>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/calecorwin" rel="me noopener">LinkedIn <span class="cap">Message me</span></a></li>
+          <li><a href="https://github.com/calec" rel="me noopener">GitHub <span class="cap">See code</span></a></li>
+        </ul>
+        <p class="aside cap mute">The best parts of the work don't fit on a page.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  <div class="grid">
+    <div class="c1 cap">Cale Corwin</div>
+    <div class="c2 cap mute">&copy; {new Date().getFullYear()} &middot; Set in Schibsted Grotesk on a twelve-column grid</div>
+  </div>
+</footer>
+</Base>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  var stage = document.getElementById('stage');
+  var guides = document.getElementById('guides');
+  var lines = Array.prototype.slice.call(document.querySelectorAll('#lines .line'));
+  var disc = document.getElementById('disc');
+  var roCol = document.getElementById('ro-col');
+  var roHint = document.getElementById('ro-hint');
+  var COLS = 12;
+  for (var i = 0; i < COLS; i++) guides.appendChild(document.createElement('span'));
+  var guideEls = guides.children;
+
+  var colStep = 0, lineW = [], lastF = 0, lastCol = -1;
+
+  function measure() {
+    var w = stage.clientWidth;
+    var gut = parseFloat(getComputedStyle(guides).columnGap) || 0;
+    var colW = (w - gut * (COLS - 1)) / COLS;
+    colStep = colW + gut;
+    document.documentElement.style.setProperty('--colw', colStep + 'px');
+    lineW = lines.map(function (l) { return l.scrollWidth; });
+  }
+
+  // Snap every line to a grid column. Lines alternate direction, so the
+  // composition shears across the grid instead of sliding as one block.
+  function setType(f) {
+    lastF = f;
+    var w = stage.clientWidth;
+    var anchor = 0;
+    lines.forEach(function (l, i) {
+      var maxCol = Math.max(0, Math.floor((w - lineW[i]) / colStep + 0.001));
+      var dir = +l.dataset.dir;
+      var t = dir > 0 ? f : 1 - f;
+      var col = Math.round(t * maxCol);
+      l.style.setProperty('--x', (col * colStep) + 'px');
+      if (i === 0) anchor = col;
+    });
+    var discCol = Math.round((1 - f) * 3);
+    disc.style.setProperty('--dx', (-discCol * colStep) + 'px');
+    disc.style.setProperty('--dy', (Math.round(f * 2) * colStep * 0.5) + 'px');
+    if (anchor !== lastCol) {
+      lastCol = anchor;
+      roCol.textContent = 'col ' + String(anchor + 1).padStart(2, '0');
+      for (var g = 0; g < guideEls.length; g++) guideEls[g].classList.toggle('on', g === anchor);
+    }
+  }
+
+  measure();
+  setType(0);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { measure(); setType(lastF); });
+  }
+  window.addEventListener('resize', function () { measure(); setType(lastF); });
+
+  if (reduce) {
+    roHint.textContent = 'Motion reduced, type held in place';
+  } else if (fine) {
+    var hero = document.querySelector('.hero');
+    var raf = 0;
+    window.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        setType(Math.min(1, Math.max(0, e.clientX / window.innerWidth)));
+      });
+    });
+    hero.addEventListener('pointerenter', function () { stage.classList.add('live'); });
+    hero.addEventListener('pointerleave', function () { stage.classList.remove('live'); });
+  } else {
+    // Touch: re-set the type as the hero scrolls out of view.
+    roHint.textContent = 'Scroll to re-set the type';
+    var heroEl = document.querySelector('.hero');
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var h = heroEl.offsetHeight;
+        var f = Math.min(1, Math.max(0, window.scrollY / (h * 0.7)));
+        setType(Math.round(f * 4) / 4);
+      });
+    }, { passive: true });
+  }
+
+  // Section numerals snap into their column as each section arrives.
+  var blocks = document.querySelectorAll('.block');
+  if (reduce || !('IntersectionObserver' in window)) {
+    blocks.forEach(function (b) { b.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    blocks.forEach(function (b) { io.observe(b); });
+  }
+})();
+</script>

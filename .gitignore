@@ -60,10 +60,11 @@ typings/
 .env.*
 !.env.example
 
-.cache
-**/.cache
-public
 
 .idea
 .vscode
 .DS_Store
+
+# Astro
+dist
+.astro
