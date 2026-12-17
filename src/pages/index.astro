@@ -1,564 +1,244 @@
 ---
 import Base from "../layouts/Base.astro"
-import ExplodedStack from "../components/ExplodedStack.astro"
-
-const cols = ["1", "2", "3", "4", "5", "6", "7", "8"]
-const rows = ["A", "B", "C", "D", "E", "F"]
-
-const notes = [
-  {
-    title: "Find the decision behind the request.",
-    body: "Every feature request hides a decision someone is trying to make. I find that first and design backward from it. Often the answer is smaller than the ask.",
-  },
-  {
-    title: "The prototype is the spec.",
-    body: "People argue with documents and react honestly to things they can click. I get a working version in front of real users while change is still cheap.",
-  },
-  {
-    title: "Flows before screens.",
-    body: "I map every state and every handoff before anyone opens a design tool. The screens get easy once the hard decisions have been made on paper.",
-  },
-  {
-    title: "Ship in slices you can roll back.",
-    body: "Each release should be small enough to undo and useful enough to change someone's day. Early users become the rollout's best advocates.",
-  },
-]
-
-const details = [
-  {
-    id: "A",
-    kind: "Operations platform",
-    title: "One flow where there were five tools.",
-    problem:
-      "Work moved between web forms, spreadsheets, email threads and partner PDFs. Nobody could say where a case stood without asking around.",
-    part:
-      "I framed the problem with the people doing the work, designed the end-to-end flow, and led the build in slices, starting with the step everyone hated most.",
-    result:
-      "One shared record, with status anyone can see. The spreadsheets were retired, and nobody asked for them back.",
-    rows: [
-      ["Role", "Product lead"],
-      ["Org", null, "118px"],
-      ["Scale", null, "64px"],
-    ],
-    art: "consolidate",
-  },
-  {
-    id: "B",
-    kind: "Partner integrations",
-    title: "Outside partners, one way in.",
-    problem:
-      "Several outside providers needed to connect to a new platform. Each had its own systems, constraints and timeline.",
-    part:
-      "I set a shared integration standard and a joint timeline with each partner before our own build plan was locked, so their constraints shaped it instead of surprising it.",
-    result: "Integrations launched on schedule, without a last-week scramble.",
-    rows: [
-      ["Role", "Product owner"],
-      ["Partners", null, "40px"],
-      ["Sector", null, "96px"],
-    ],
-    art: "hub",
-  },
-  {
-    id: "C",
-    kind: "Delivery practice",
-    title: "A team that ships more without getting bigger.",
-    problem:
-      "Engineers and testers spent much of each week on work that followed the same pattern every time.",
-    part:
-      "I designed and rolled out a delivery workflow where AI agents draft the repeatable parts and people review, decide and ship. It started with one team and grew once it was trusted.",
-    result: "More of each sprint went to the interesting problems. The rest is a better conversation than a web page.",
-    rows: [
-      ["Role", "Designer + owner"],
-      ["Stack", null, "132px"],
-      ["Results", null, "86px"],
-    ],
-    art: "loop",
-  },
-]
-
-const builds = [
-  {
-    name: "Hero Association",
-    href: "/hero-association/",
-    status: "Live demo",
-    body: "A fitness tracker built around one daily challenge, with streaks you don't want to break and a leaderboard of rivals.",
-    tags: ["Expo", "React Native", "Supabase"],
-    art: "hero",
-  },
-  {
-    name: "GrantsNotes",
-    href: "/grantsnotes/",
-    status: "Live demo",
-    body: "A collaborative notes app with a rich-text editor, rebuilt to run entirely in the browser.",
-    tags: ["React", "Slate", "Material UI"],
-    art: "notes",
-  },
-]
 ---
 
 <Base>
-  <a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <div class="margin" aria-hidden="true"></div>
-  <div class="frame" aria-hidden="true">
-    <div class="zones top">{cols.map((c) => <span data-col={c}>{c}</span>)}</div>
-    <div class="zones bottom">{cols.map((c) => <span data-col={c}>{c}</span>)}</div>
-    <div class="zones left">{rows.map((r) => <span data-row={r}>{r}</span>)}</div>
-    <div class="zones right">{rows.map((r) => <span data-row={r}>{r}</span>)}</div>
+<header class="wrap">
+  <div class="grid mast">
+    <div class="c1 cap">Cale Corwin</div>
+    <div class="c2 cap mute">Product manager</div>
+    <div class="c3 cap mute">cale.xyz</div>
+    <nav aria-label="Sections">
+      <ul class="cap">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </div>
-  <div class="xhair" aria-hidden="true"><i class="h"></i><i class="v"></i></div>
-  <div class="readout" aria-hidden="true">X 0000 · Y 0000 · <span class="zone">A1</span></div>
+</header>
 
-  <div class="page">
-    <header class="top">
-      <div class="wrap">
-        <a class="mark" href="#top" aria-label="Cale Corwin, back to top">
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
-            <path d="M1 10h18" stroke="currentColor" stroke-width="1.4"></path>
-            <path d="M10 0v5M10 15v5" stroke="#c5361b" stroke-width="1.4"></path>
-          </svg>
-          <span>Cale<span class="full"> Corwin</span></span>
+<main id="main">
+  <div class="wrap">
+    <section class="hero" aria-label="Introduction">
+      <div class="stage" id="stage">
+        <div class="guides" aria-hidden="true" id="guides"></div>
+        <span class="disc" id="disc" aria-hidden="true"></span>
+        <h1 class="lines" id="lines">
+          <span class="line" data-dir="1">Cale</span>
+          <span class="line" data-dir="-1">Corwin<span class="dot">.</span></span>
+          <span class="line small" data-dir="1">Product manager</span>
+        </h1>
+      </div>
+      <div class="grid hero-foot">
+        <p class="lede">I find the one decision a product hinges on, make it clearly, and build everything else around it.</p>
+        <div class="readout cap mute" aria-hidden="true">
+          Set on <b id="ro-col">col 01</b> / 12
+          <span class="hint" id="ro-hint">Move across the page to re-set the type</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block about" id="about" aria-labelledby="about-h">
+      <div class="grid shead">
+        <p class="num" aria-hidden="true"><span>01</span></p>
+        <h2 id="about-h">About</h2>
+        <p class="cap mute">Position</p>
+      </div>
+      <div class="grid">
+        <div class="body">
+          <p>I'm a product manager. I like problems that look messy from the outside and turn out to have a simple shape once you sit with them long enough.</p>
+          <p>Most of my work is choosing what not to build, then sweating the details of what's left until it feels obvious. Comfortable with modern tooling, AI included.</p>
+        </div>
+        <aside aria-label="Working principles">
+          <ul>
+            <li><span>Fewer, sharper decisions</span><span>i</span></li>
+            <li><span>Details people feel</span><span>ii</span></li>
+            <li><span>Ship, then listen</span><span>iii</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block work" id="work" aria-labelledby="work-h">
+      <div class="grid shead">
+        <p class="num" aria-hidden="true"><span>02</span></p>
+        <h2 id="work-h">Selected work</h2>
+        <p class="cap mute">Three of many, anonymized</p>
+      </div>
+      <ol>
+        <li class="item grid">
+          <span class="idx" aria-hidden="true">A</span>
+          <h3>One process, one product</h3>
+          <p>An operation spread across a patchwork of tools and hand-offs, folded into a single product that the people doing the work chose to use.</p>
+          <span class="more cap mute">In conversation</span>
+        </li>
+        <li class="item grid">
+          <span class="idx" aria-hidden="true">B</span>
+          <h3>A shared standard for partners</h3>
+          <p>Every outside partner used to connect a different way. A common integration standard turned joining the platform into a known path rather than a project.</p>
+          <span class="more cap mute">In conversation</span>
+        </li>
+        <li class="item grid">
+          <span class="idx" aria-hidden="true">C</span>
+          <h3>Prototype to steady launch</h3>
+          <p>A new product, from the first rough prototype to a launch that held up. The interesting part is what we left out.</p>
+          <span class="more cap mute">In conversation</span>
+        </li>
+      </ol>
+      <p class="note cap mute">The details are better told than written. Ask me.</p>
+    </section>
+
+    <section class="block projects" id="projects" aria-labelledby="projects-h">
+      <div class="grid shead">
+        <p class="num" aria-hidden="true"><span>03</span></p>
+        <h2 id="projects-h">Side projects</h2>
+        <p class="cap mute">Built for fun, live now</p>
+      </div>
+      <div class="grid">
+        <a href="/hero-association/">
+          <span class="proj-top cap"><span>Fitness</span><span class="mute">P/1</span></span>
+          <span class="proj-name">Hero Association</span>
+          <span class="proj-desc">A fitness tracker built around one daily challenge, with streaks and a rivals leaderboard.</span>
+          <span class="proj-go">Open Hero Association <span class="arr" aria-hidden="true">&rarr;</span></span>
         </a>
-        <nav aria-label="Sheets">
-          <a href="#notes" data-nav="notes"><b>02</b>Method</a>
-          <a href="#work" data-nav="work"><b>03</b>Work</a>
-          <a href="#workshop" data-nav="workshop"><b>04</b>Workshop</a>
-          <a href="#contact" data-nav="contact"><b>05</b>Contact</a>
-        </nav>
+        <a href="/grantsnotes/">
+          <span class="proj-top cap"><span>Notes</span><span class="mute">P/2</span></span>
+          <span class="proj-name">Grants&shy;Notes</span>
+          <span class="proj-desc">A collaborative rich-text notes app that runs entirely in the browser.</span>
+          <span class="proj-go">Open GrantsNotes <span class="arr" aria-hidden="true">&rarr;</span></span>
+        </a>
       </div>
-    </header>
+    </section>
 
-    <main id="main">
-      <!-- Sheet 01: cover -->
-      <section class="wrap" id="top" aria-labelledby="name">
-        <div class="hero">
-          <div class="hero-copy">
-            <p class="eyebrow label"><i></i>Sheet 01 · General arrangement</p>
-            <h1 class="name" id="name"><span>Cale</span><span>Corwin</span></h1>
-            <div class="dim" aria-hidden="false">
-              <i class="tick l" aria-hidden="true"></i>
-              <em>Product manager</em>
-              <i class="tick r" aria-hidden="true"></i>
-            </div>
-            <p class="lede">
-              I take problems that are still vague and turn them into products teams can build and <mark>people actually use</mark>.
-            </p>
-            <p class="sub">
-              An engineer before I was a product manager, so I design the flow, write the brief, and stay close to the build.
-              AI is part of how my teams work every day. It handles the drafts so people can spend their time on decisions.
-            </p>
-            <div class="cta">
-              <a class="btn solid" href="#work">See the details <span class="arr" aria-hidden="true">→</span></a>
-              <a class="btn" href="#contact">Start a conversation</a>
-            </div>
-          </div>
-
-          <figure class="drawing" id="stack">
-            <ExplodedStack />
-            <figcaption>
-              <span class="label">Fig. 1 · A product, exploded</span>
-              <span class="label">Built bottom up</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <dl class="titleblock" aria-label="Summary">
-          <div><dt>Title</dt><dd>Cale Corwin, product manager</dd></div>
-          <div><dt>Focus</dt><dd>Product design + delivery</dd></div>
-          <div><dt>Status</dt><dd class="status">Open to PM roles</dd></div>
-          <div><dt>Scale</dt><dd>Not to scale</dd></div>
-          <div><dt>Rev</dt><dd>26.12</dd></div>
-        </dl>
-      </section>
-
-      <!-- Sheet 02: method -->
-      <section class="sheet wrap" id="notes" aria-labelledby="notes-h">
-        <header class="sheet-head" data-reveal>
-          <span class="no"><b>02</b> / 05 Method</span>
-          <h2 id="notes-h">General notes</h2>
-          <p>How I work. These apply to every sheet that follows.</p>
-        </header>
-        <ol class="notes">
-          {
-            notes.map((n, i) => (
-              <li data-reveal style={`--d:${(i % 2) * 0.08}s`}>
-                <span class="n">{String(i + 1).padStart(2, "0")}.</span>
-                <div>
-                  <h3>{n.title}</h3>
-                  <p>{n.body}</p>
-                </div>
-              </li>
-            ))
-          }
-          <li class="wide" data-reveal>
-            <span class="n">05.</span>
-            <div>
-              <h3>Machines draft. People decide.</h3>
-              <p>
-                I build AI into the delivery process itself: research synthesis, first drafts, test and review passes.
-                It's woven into the work, not bolted on, so the team's time goes to judgment.
-              </p>
-            </div>
-            <div>The particulars are better explained across a table than on a website. Ask me.</div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- Sheet 03: selected work -->
-      <section class="sheet wrap" id="work" aria-labelledby="work-h">
-        <header class="sheet-head" data-reveal>
-          <span class="no"><b>03</b> / 05 Work</span>
-          <h2 id="work-h">Details</h2>
-          <p>
-            Three pieces of recent work, drawn at a distance. Names, numbers and screens are left off on purpose.
-          </p>
-        </header>
-
-        <div class="details">
-          {
-            details.map((d) => (
-              <article class="detail" aria-labelledby={`d-${d.id}`}>
-                <div class="aside" data-reveal>
-                  <div class="callout" aria-hidden="true">
-                    <b>{d.id}</b>
-                    <span>03</span>
-                  </div>
-                  <p class="kind label">Detail {d.id} · {d.kind}</p>
-                </div>
-
-                <div class="body" data-reveal style="--d:.06s">
-                  <h3 id={`d-${d.id}`}>{d.title}</h3>
-                  <p><strong>The problem.</strong> {d.problem}</p>
-                  <p><strong>My part.</strong> {d.part}</p>
-                  <p><strong>What changed.</strong> {d.result}</p>
-                </div>
-
-                <div class="spec" data-reveal style="--d:.12s">
-                  <div class="art draw">
-                    {d.art === "consolidate" && (
-                      <svg viewBox="0 0 300 162" aria-hidden="true">
-                        {[18, 46, 74, 102, 130].map((y, k) => (
-                          <rect class="g" x="16" y={y - 9} width="64" height="18" style={`--d:${k * 0.08}s`} />
-                        ))}
-                        {[18, 46, 74, 102, 130].map((y, k) => (
-                          <path class="s" d={`M80 ${y} C 140 ${y}, 140 75, 196 75`} style={`--d:${0.3 + k * 0.08}s`} />
-                        ))}
-                        <rect class="f" x="196" y="52" width="88" height="46" style="--d:.8s" />
-                        <path class="r" d="M206 66 h40 M206 76 h62 M206 86 h30" style="--d:1s" />
-                        <text x="16" y="158">5 SOURCES</text>
-                        <text x="196" y="112">1 RECORD</text>
-                      </svg>
-                    )}
-                    {d.art === "hub" && (
-                      <svg viewBox="0 0 300 150" aria-hidden="true">
-                        <circle class="f" cx="150" cy="75" r="22" style="--len:140" />
-                        {[0, 60, 120, 180, 240, 300].map((a, k) => {
-                          const r = (a * Math.PI) / 180
-                          const x = 150 + Math.cos(r) * 100
-                          const y = 75 + Math.sin(r) * 52
-                          const ix = 150 + Math.cos(r) * 26
-                          const iy = 75 + Math.sin(r) * 26
-                          return (
-                            <>
-                              <path class={k === 1 ? "r" : "s"} d={`M${ix} ${iy} L ${x} ${y}`} style={`--d:${0.3 + k * 0.07}s`} />
-                              <rect class="g" x={x - 12} y={y - 9} width="24" height="18" style={`--d:${0.5 + k * 0.07}s`} />
-                            </>
-                          )
-                        })}
-                        <text x="133" y="78">SPEC</text>
-                      </svg>
-                    )}
-                    {d.art === "loop" && (
-                      <svg viewBox="0 0 300 150" aria-hidden="true">
-                        <ellipse class="g" cx="150" cy="72" rx="118" ry="48" style="--len:560" />
-                        {[
-                          [32, 72, "DRAFT"],
-                          [150, 24, "REVIEW"],
-                          [268, 72, "DECIDE"],
-                          [150, 120, "SHIP"],
-                        ].map(([x, y, l], k) => (
-                          <>
-                            <rect class={k === 2 ? "f" : "s"} x={Number(x) - 26} y={Number(y) - 11} width="52" height="22" style={`--d:${0.3 + k * 0.12}s; fill: var(--paper)`} />
-                            <text x={Number(x)} y={Number(y) + 3} text-anchor="middle" style={k === 2 ? "fill: var(--red)" : ""}>{l}</text>
-                          </>
-                        ))}
-                        <path class="r" d="M58 72 Q 90 42 124 30" style="--d:.9s" />
-                      </svg>
-                    )}
-                  </div>
-                  <dl>
-                    {d.rows.map(([k, v, wdt]) => (
-                      <div>
-                        <dt>{k}</dt>
-                        <dd>
-                          {v ?? (
-                            <span class="withheld" tabindex="0" role="img" aria-label="Withheld. Ask me." data-note="Ask me" style={`--w:${wdt}`} />
-                          )}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </article>
-            ))
-          }
-        </div>
-
-        <div class="cloud" data-reveal>
-          <svg aria-hidden="true"><rect x="0" y="0" width="100%" height="100%"></rect></svg>
-          <svg class="delta" viewBox="0 0 24 21" aria-hidden="true">
-            <polygon points="12,1 23,20 1,20"></polygon>
-            <text x="12" y="17" text-anchor="middle">1</text>
-          </svg>
-          The full drawings, with names, numbers and screens, are available in conversation.
-        </div>
-      </section>
-
-      <!-- Sheet 04: workshop -->
-      <section class="sheet wrap" id="workshop" aria-labelledby="shop-h">
-        <header class="sheet-head" data-reveal>
-          <span class="no"><b>04</b> / 05 Workshop</span>
-          <h2 id="shop-h">Built by hand</h2>
-          <p>Things I design and build on my own time, to keep my hands on the tools my teams use.</p>
-        </header>
-        <div class="shop">
-          {
-            builds.map((b, i) => (
-              <a class="item" href={b.href} data-reveal style={`--d:${i * 0.08}s`}>
-                <div class="art" aria-hidden="true">
-                  {b.art === "hero" && (
-                    <svg viewBox="0 0 320 160">
-                      <rect class="s" x="126" y="8" width="68" height="144" rx="10" />
-                      <text x="160" y="30" text-anchor="middle">TODAY</text>
-                      {[0.8, 1, 0.55, 0.3].map((p, k) => (
-                        <>
-                          <rect class="l" x="136" y={44 + k * 22} width="48" height="5" />
-                          <rect class={k === 1 ? "r" : "k"} x="136" y={44 + k * 22} width={48 * p} height="5" />
-                        </>
-                      ))}
-                      <rect class="s" x="40" y="42" width="66" height="76" />
-                      <text x="73" y="60" text-anchor="middle">STREAK</text>
-                      <text x="73" y="100" text-anchor="middle" style="font-size:28px; fill: var(--ink); font-family: var(--f-sans); font-weight: 800">23</text>
-                      <rect class="s" x="214" y="34" width="66" height="92" />
-                      {[0, 1, 2, 3].map((k) => (
-                        <rect class={k === 1 ? "r" : "l"} x="224" y={46 + k * 19} width={46 - k * 7} height="8" />
-                      ))}
-                    </svg>
-                  )}
-                  {b.art === "notes" && (
-                    <svg viewBox="0 0 320 160">
-                      <rect class="s" x="24" y="14" width="272" height="132" />
-                      <rect class="l" x="25" y="15" width="74" height="130" />
-                      {[0, 1, 2, 3, 4].map((k) => (
-                        <rect class={k === 0 ? "r" : "s"} x="34" y={28 + k * 18} width="56" height="9" />
-                      ))}
-                      <rect class="k" x="114" y="30" width="110" height="10" />
-                      {[150, 128, 164, 110, 140, 90].map((wd, k) => (
-                        <rect class="l" x="114" y={54 + k * 13} width={wd} height="5" />
-                      ))}
-                    </svg>
-                  )}
-                </div>
-                <div class="meta">
-                  <div class="row">
-                    <h3>{b.name}</h3>
-                    <span class="label">{b.status}</span>
-                  </div>
-                  <p>{b.body}</p>
-                  <div class="tags">{b.tags.map((t) => <span>{t}</span>)}</div>
-                  <span class="go">Open it →</span>
-                </div>
-              </a>
-            ))
-          }
-        </div>
-      </section>
-
-      <!-- Sheet 05: contact -->
-      <section class="contact wrap" id="contact" aria-labelledby="contact-h">
-        <header class="sheet-head" data-reveal>
-          <span class="no"><b>05</b> / 05 Contact</span>
-          <span class="label">Issued for conversation</span>
-        </header>
-        <h2 class="big" id="contact-h" data-reveal>Request the <em>full</em> set.</h2>
-        <div class="contact-grid">
-          <p data-reveal>
-            I'm looking for product roles where design, delivery and AI all matter. The details on this page are deliberately
-            light. The rest is a conversation.
-          </p>
-          <nav class="links" aria-label="Contact" data-reveal style="--d:.08s">
-            <a href="https://www.linkedin.com/in/calecorwin" rel="me noopener" target="_blank">LinkedIn <span>Message →</span></a>
-            <a href="https://github.com/calec" rel="me noopener" target="_blank">GitHub <span>Browse →</span></a>
-          </nav>
-        </div>
-      </section>
-    </main>
-
-    <footer class="foot">
-      <div class="wrap">
-        <span class="label">© {new Date().getFullYear()} Cale Corwin</span>
-        <span class="label">Drawn by hand, with help · Do not scale</span>
+    <section class="block contact" id="contact" aria-labelledby="contact-h">
+      <div class="grid shead">
+        <p class="num" aria-hidden="true"><span>04</span></p>
+        <h2 id="contact-h">Contact</h2>
+        <p class="cap mute">Open to product roles</p>
       </div>
-    </footer>
+      <div class="grid">
+        <p class="big">Let's<br>talk<em>.</em></p>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/calecorwin" rel="me noopener">LinkedIn <span class="cap">Message me</span></a></li>
+          <li><a href="https://github.com/calec" rel="me noopener">GitHub <span class="cap">See code</span></a></li>
+        </ul>
+        <p class="aside cap mute">The best parts of the work don't fit on a page.</p>
+      </div>
+    </section>
   </div>
+</main>
+
+<footer class="wrap">
+  <div class="grid">
+    <div class="c1 cap">Cale Corwin</div>
+    <div class="c2 cap mute">&copy; {new Date().getFullYear()} &middot; Set in Schibsted Grotesk on a twelve-column grid</div>
+  </div>
+</footer>
 </Base>
 
 <script>
-  const root = document.documentElement
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
-  const fine = matchMedia("(pointer: fine)").matches
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Entrance
-  requestAnimationFrame(() => {
-    root.classList.add("ready")
-    setTimeout(() => root.classList.add("settled"), 1400)
-  })
+  var stage = document.getElementById('stage');
+  var guides = document.getElementById('guides');
+  var lines = Array.prototype.slice.call(document.querySelectorAll('#lines .line'));
+  var disc = document.getElementById('disc');
+  var roCol = document.getElementById('ro-col');
+  var roHint = document.getElementById('ro-hint');
+  var COLS = 12;
+  for (var i = 0; i < COLS; i++) guides.appendChild(document.createElement('span'));
+  var guideEls = guides.children;
 
-  // Measure stroke lengths so line drawings can draw themselves in.
-  document.querySelectorAll<SVGGeometryElement>(".draw path, .draw rect, .draw circle, .draw ellipse, .draw line, .draw polyline, .draw polygon").forEach((el) => {
-    if (typeof el.getTotalLength !== "function") return
-    if (!el.style.getPropertyValue("--len")) {
-      try {
-        el.style.setProperty("--len", String(Math.ceil(el.getTotalLength()) + 2))
-      } catch {}
+  var colStep = 0, lineW = [], lastF = 0, lastCol = -1;
+
+  function measure() {
+    var w = stage.clientWidth;
+    var gut = parseFloat(getComputedStyle(guides).columnGap) || 0;
+    var colW = (w - gut * (COLS - 1)) / COLS;
+    colStep = colW + gut;
+    document.documentElement.style.setProperty('--colw', colStep + 'px');
+    lineW = lines.map(function (l) { return l.scrollWidth; });
+  }
+
+  // Snap every line to a grid column. Lines alternate direction, so the
+  // composition shears across the grid instead of sliding as one block.
+  function setType(f) {
+    lastF = f;
+    var w = stage.clientWidth;
+    var anchor = 0;
+    lines.forEach(function (l, i) {
+      var maxCol = Math.max(0, Math.floor((w - lineW[i]) / colStep + 0.001));
+      var dir = +l.dataset.dir;
+      var t = dir > 0 ? f : 1 - f;
+      var col = Math.round(t * maxCol);
+      l.style.setProperty('--x', (col * colStep) + 'px');
+      if (i === 0) anchor = col;
+    });
+    var discCol = Math.round((1 - f) * 3);
+    disc.style.setProperty('--dx', (-discCol * colStep) + 'px');
+    disc.style.setProperty('--dy', (Math.round(f * 2) * colStep * 0.5) + 'px');
+    if (anchor !== lastCol) {
+      lastCol = anchor;
+      roCol.textContent = 'col ' + String(anchor + 1).padStart(2, '0');
+      for (var g = 0; g < guideEls.length; g++) guideEls[g].classList.toggle('on', g === anchor);
     }
-  })
+  }
 
-  // Reveal on scroll
-  const targets = document.querySelectorAll("[data-reveal], .draw")
-  if (reduce || !("IntersectionObserver" in window)) {
-    targets.forEach((t) => t.classList.add("in"))
+  measure();
+  setType(0);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { measure(); setType(lastF); });
+  }
+  window.addEventListener('resize', function () { measure(); setType(lastF); });
+
+  if (reduce) {
+    roHint.textContent = 'Motion reduced, type held in place';
+  } else if (fine) {
+    var hero = document.querySelector('.hero');
+    var raf = 0;
+    window.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        setType(Math.min(1, Math.max(0, e.clientX / window.innerWidth)));
+      });
+    });
+    hero.addEventListener('pointerenter', function () { stage.classList.add('live'); });
+    hero.addEventListener('pointerleave', function () { stage.classList.remove('live'); });
   } else {
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in")
-            io.unobserve(e.target)
-          }
-        }),
-      { rootMargin: "0px 0px -10% 0px" },
-    )
-    targets.forEach((t) => io.observe(t))
+    // Touch: re-set the type as the hero scrolls out of view.
+    roHint.textContent = 'Scroll to re-set the type';
+    var heroEl = document.querySelector('.hero');
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var h = heroEl.offsetHeight;
+        var f = Math.min(1, Math.max(0, window.scrollY / (h * 0.7)));
+        setType(Math.round(f * 4) / 4);
+      });
+    }, { passive: true });
   }
 
-  // Exploded stack: the gap follows the pointer (or scroll on touch).
-  const stack = document.querySelector<SVGSVGElement>(".stack")
-  const dimLine = stack?.querySelector<SVGLineElement>(".dim-line")
-  const dimTop = stack?.querySelector<SVGLineElement>(".dim-top")
-  const dimBot = stack?.querySelector<SVGLineElement>(".dim-bot")
-  const dimText = stack?.querySelector<SVGTextElement>(".dim-text")
-  const BASE = 540
-  const H = 75 // plate half-height in SVG units
-  const LAYERS = 4
-  let gap = 92
-  let target = 92
-
-  function setGap(g: number) {
-    gap = g
-    stack?.style.setProperty("--gap", `${g.toFixed(2)}px`)
-    const top = BASE - LAYERS * g - H
-    const bottom = BASE + H + 9
-    dimLine?.setAttribute("y1", String(top))
-    dimLine?.setAttribute("y2", String(bottom))
-    dimTop?.setAttribute("y1", String(top))
-    dimTop?.setAttribute("y2", String(top))
-    dimBot?.setAttribute("y1", String(bottom))
-    dimBot?.setAttribute("y2", String(bottom))
-    if (dimText) {
-      const mid = (top + bottom) / 2
-      dimText.setAttribute("y", String(mid))
-      dimText.setAttribute("transform", `rotate(-90 14 ${mid})`)
-      dimText.setAttribute("text-anchor", "middle")
-      dimText.textContent = `H = ${String(Math.round(bottom - top)).padStart(3, "0")}`
-    }
+  // Section numerals snap into their column as each section arrives.
+  var blocks = document.querySelectorAll('.block');
+  if (reduce || !('IntersectionObserver' in window)) {
+    blocks.forEach(function (b) { b.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    blocks.forEach(function (b) { io.observe(b); });
   }
-  setGap(gap)
-
-  let raf = 0
-  function tick() {
-    const next = gap + (target - gap) * 0.12
-    setGap(Math.abs(target - next) < 0.05 ? target : next)
-    raf = gap !== target ? requestAnimationFrame(tick) : 0
-  }
-  function aim(g: number) {
-    target = Math.max(52, Math.min(112, g))
-    if (!raf && !reduce) raf = requestAnimationFrame(tick)
-    if (reduce) setGap(target)
-  }
-
-  if (stack && !reduce) {
-    if (fine) {
-      const fig = stack.closest("figure")!
-      fig.addEventListener("pointermove", (e) => {
-        const r = fig.getBoundingClientRect()
-        const p = (e.clientY - r.top) / r.height // 0 top .. 1 bottom
-        aim(112 - p * 60)
-      })
-      fig.addEventListener("pointerleave", () => aim(92))
-    } else {
-      addEventListener(
-        "scroll",
-        () => {
-          const p = Math.min(1, scrollY / 500)
-          aim(92 - p * 40)
-        },
-        { passive: true },
-      )
-    }
-  }
-
-  // Crosshair, coordinate readout and sheet-zone markers
-  const xh = document.querySelector<HTMLElement>(".xhair")
-  const hl = xh?.querySelector<HTMLElement>(".h")
-  const vl = xh?.querySelector<HTMLElement>(".v")
-  const readout = document.querySelector<HTMLElement>(".readout")
-  const zoneEl = readout?.querySelector<HTMLElement>(".zone")
-  const colEls = document.querySelectorAll<HTMLElement>("[data-col]")
-  const rowEls = document.querySelectorAll<HTMLElement>("[data-row]")
-  const COLS = "12345678"
-  const ROWS = "ABCDEF"
-  let px = innerWidth / 2
-  let py = innerHeight / 3
-
-  function paint() {
-    const c = COLS[Math.min(7, Math.floor((px / innerWidth) * 8))]
-    const r = ROWS[Math.min(5, Math.floor((py / innerHeight) * 6))]
-    colEls.forEach((el) => el.classList.toggle("on", el.dataset.col === c))
-    rowEls.forEach((el) => el.classList.toggle("on", el.dataset.row === r))
-    if (hl) hl.style.transform = `translateY(${py}px)`
-    if (vl) vl.style.transform = `translateX(${px}px)`
-    if (readout) {
-      const x = String(Math.round(px)).padStart(4, "0")
-      const y = String(Math.round(py + scrollY)).padStart(4, "0")
-      readout.firstChild!.textContent = `X ${x} · Y ${y} · `
-      if (zoneEl) zoneEl.textContent = `${r}${c}`
-    }
-  }
-
-  if (!reduce && fine) {
-    addEventListener("pointermove", (e) => {
-      px = e.clientX
-      py = e.clientY
-      xh?.classList.add("live")
-      paint()
-    })
-    document.addEventListener("pointerleave", () => xh?.classList.remove("live"))
-    addEventListener("scroll", paint, { passive: true })
-  }
-  paint()
-
-  // Highlight the current sheet in the header
-  const navLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav]")
-  if ("IntersectionObserver" in window) {
-    const sio = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) navLinks.forEach((a) => a.setAttribute("aria-current", String(a.dataset.nav === e.target.id)))
-        }),
-      { rootMargin: "-45% 0px -50% 0px" },
-    )
-    document.querySelectorAll("#notes, #work, #workshop, #contact").forEach((s) => sio.observe(s))
-  }
+})();
 </script>

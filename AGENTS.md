@@ -7,6 +7,7 @@ Static Astro site for cale.xyz. No backend, database or environment variables.
   and phone widths.
 - Content lives in `src/pages/index.astro`. Keep it free of employer names, metrics, dates and anything that duplicates
   LinkedIn. Selected work stays anonymized.
-- Design rules: paper `#ECE8DF`, ink `#191815`, one accent (redline `#C5361B`). No gradients, glows, glassmorphism,
-  purple/blue "AI" palettes, emoji icons or sparkles.
+- Design rules: Swiss poster style on a strict 12-column grid. Ground `#f1f0ec`, ink `#0d0d0d`, one signal color
+  (blue `#0098cf`), Schibsted Grotesk only. No gradients, glows, glassmorphism, purple "AI" palettes, emoji or sparkles.
+  Keep AI to one plain line; never describe AI workflows or process.
 - `public/` is copied verbatim. The demos under `public/hero-association/` and `public/grantsnotes/` are prebuilt; don't edit them by hand.
