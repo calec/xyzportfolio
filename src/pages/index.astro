@@ -34,10 +34,10 @@ import Base from "../layouts/Base.astro"
         </h1>
       </div>
       <div class="grid hero-foot">
-        <p class="lede">I find the one decision a product hinges on, make it clearly, and build everything else around it.</p>
+        <p class="lede">I work with engineering teams to decide what to build, get it shipped, and improve it after launch.</p>
         <div class="readout cap mute" aria-hidden="true">
           Set on <b id="ro-col">col 01</b> / 12
-          <span class="hint" id="ro-hint">Move across the page to re-set the type</span>
+          <span class="hint" id="ro-hint">Move your cursor to shift the type</span>
         </div>
       </div>
     </section>
@@ -46,18 +46,18 @@ import Base from "../layouts/Base.astro"
       <div class="grid shead">
         <p class="num" aria-hidden="true"><span>01</span></p>
         <h2 id="about-h">About</h2>
-        <p class="cap mute">Position</p>
+        <p class="cap mute">What I do</p>
       </div>
       <div class="grid">
         <div class="body">
-          <p>I'm a product manager. I like problems that look messy from the outside and turn out to have a simple shape once you sit with them long enough.</p>
-          <p>Most of my work is choosing what not to build, then sweating the details of what's left until it feels obvious. Comfortable with modern tooling, AI included.</p>
+          <p>I’m a product manager with a hands-on engineering background. Most of my work is framing the problem, setting priorities, and working closely with engineers through to launch.</p>
+          <p>I use AI tools in my work where they help.</p>
         </div>
         <aside aria-label="Working principles">
           <ul>
-            <li><span>Fewer, sharper decisions</span><span>i</span></li>
-            <li><span>Details people feel</span><span>ii</span></li>
-            <li><span>Ship, then listen</span><span>iii</span></li>
+            <li><span>Start with the problem</span><span>i</span></li>
+            <li><span>Keep the scope small</span><span>ii</span></li>
+            <li><span>Ship, then listen to users</span><span>iii</span></li>
           </ul>
         </aside>
       </div>
@@ -67,42 +67,42 @@ import Base from "../layouts/Base.astro"
       <div class="grid shead">
         <p class="num" aria-hidden="true"><span>02</span></p>
         <h2 id="work-h">Selected work</h2>
-        <p class="cap mute">Three of many, anonymized</p>
+        <p class="cap mute">Three examples, anonymized</p>
       </div>
       <ol>
         <li class="item grid">
           <span class="idx" aria-hidden="true">A</span>
-          <h3>One process, one product</h3>
-          <p>An operation spread across a patchwork of tools and hand-offs, folded into a single product that the people doing the work chose to use.</p>
-          <span class="more cap mute">In conversation</span>
+          <h3>Several tools into one</h3>
+          <p>One process was spread across several tools and manual hand-offs. We brought it together in a single product.</p>
+          <span class="more cap mute">More on request</span>
         </li>
         <li class="item grid">
           <span class="idx" aria-hidden="true">B</span>
           <h3>A shared standard for partners</h3>
-          <p>Every outside partner used to connect a different way. A common integration standard turned joining the platform into a known path rather than a project.</p>
-          <span class="more cap mute">In conversation</span>
+          <p>Each outside partner connected to the platform in a different way. We set a common integration standard for them to follow.</p>
+          <span class="more cap mute">More on request</span>
         </li>
         <li class="item grid">
           <span class="idx" aria-hidden="true">C</span>
-          <h3>Prototype to steady launch</h3>
-          <p>A new product, from the first rough prototype to a launch that held up. The interesting part is what we left out.</p>
-          <span class="more cap mute">In conversation</span>
+          <h3>From prototype to launch</h3>
+          <p>A new product that I worked on from the first prototype through to launch.</p>
+          <span class="more cap mute">More on request</span>
         </li>
       </ol>
-      <p class="note cap mute">The details are better told than written. Ask me.</p>
+      <p class="note cap mute">I’ve left out names and details. Get in touch if you’d like to know more.</p>
     </section>
 
     <section class="block projects" id="projects" aria-labelledby="projects-h">
       <div class="grid shead">
         <p class="num" aria-hidden="true"><span>03</span></p>
         <h2 id="projects-h">Side project</h2>
-        <p class="cap mute">Built for fun, live now</p>
+        <p class="cap mute">Live demo</p>
       </div>
       <div class="grid">
         <a href="/grantsnotes/">
           <span class="proj-top cap"><span>Notes</span><span class="mute">P/1</span></span>
           <span class="proj-name">Grants&shy;Notes</span>
-          <span class="proj-desc">A collaborative rich-text notes app that runs entirely in the browser.</span>
+          <span class="proj-desc">A rich-text notes app that began as a team project. In this demo, your notes are saved in your browser.</span>
           <span class="proj-go">Open GrantsNotes <span class="arr" aria-hidden="true">&rarr;</span></span>
         </a>
       </div>
@@ -115,12 +115,12 @@ import Base from "../layouts/Base.astro"
         <p class="cap mute">Open to product roles</p>
       </div>
       <div class="grid">
-        <p class="big">Let's<br>talk<em>.</em></p>
+        <p class="big">Let’s<br>talk<em>.</em></p>
         <ul>
           <li><a href="https://www.linkedin.com/in/calecorwin" rel="me noopener">LinkedIn <span class="cap">Message me</span></a></li>
-          <li><a href="https://github.com/calec" rel="me noopener">GitHub <span class="cap">See code</span></a></li>
+          <li><a href="https://github.com/calec" rel="me noopener">GitHub <span class="cap">See my code</span></a></li>
         </ul>
-        <p class="aside cap mute">The best parts of the work don't fit on a page.</p>
+        <p class="aside cap mute">LinkedIn is the best way to reach me.</p>
       </div>
     </section>
   </div>
@@ -192,7 +192,7 @@ import Base from "../layouts/Base.astro"
   window.addEventListener('resize', function () { measure(); setType(lastF); });
 
   if (reduce) {
-    roHint.textContent = 'Motion reduced, type held in place';
+    roHint.textContent = 'Reduced motion is on, so the type stays put';
   } else if (fine) {
     var hero = document.querySelector('.hero');
     var raf = 0;
@@ -207,7 +207,7 @@ import Base from "../layouts/Base.astro"
     hero.addEventListener('pointerleave', function () { stage.classList.remove('live'); });
   } else {
     // Touch: re-set the type as the hero scrolls out of view.
-    roHint.textContent = 'Scroll to re-set the type';
+    roHint.textContent = 'Scroll to shift the type';
     var heroEl = document.querySelector('.hero');
     var ticking = false;
     window.addEventListener('scroll', function () {
