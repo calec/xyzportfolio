@@ -46,7 +46,7 @@ Ground rules: no gradients, no glows, no glass and no emoji.
 |---|---|---|
 | — | Hero | Name, role and a one-line position. This is the grid re-set described above. |
 | 01 | About | Two short paragraphs and three working principles. |
-| 02 | Selected work | Three anonymized pieces of work, each marked *In conversation*. |
+| 02 | Selected work | Three anonymized pieces of work, each marked *More on request*. |
 | 03 | Side project | **GrantsNotes**, hosted on this site at [`/grantsnotes/`](https://cale.xyz/grantsnotes/). |
 | 04 | Contact | LinkedIn and GitHub. |
 
@@ -57,9 +57,8 @@ Section numerals slide into their column as each section scrolls into view.
 - **[Astro 5](https://astro.build)** with static output. There's no client framework, just one small inline script for the grid re-set and the section reveals.
 - **Fontsource** self-hosts the font, so no request goes to a font CDN.
 - **Netlify** builds and serves the site. The config is in [`netlify.toml`](netlify.toml): build command `npm run build`, publish directory `dist`, Node 22, and long-term caching for hashed assets.
-- **Prebuilt apps** in `public/` are served as they are:
+- **Prebuilt app** in `public/`, served as it is:
   - [`/grantsnotes/`](https://cale.xyz/grantsnotes/) is a collaborative rich-text notes app built with React, Slate and Material UI. It runs entirely in the browser.
-  - `/presentations/` holds slide decks rendered with Marp. They aren't linked from the homepage.
 
 ## 05 &nbsp; Run it
 
@@ -77,7 +76,6 @@ npm run preview    # serve the built dist/
 | `dev` | Starts the Astro dev server with hot reload |
 | `build` | Builds the production site into `dist/` |
 | `preview` | Serves `dist/` locally |
-| `presentations` | Re-renders the Marp decks in `public/presentations/` |
 
 There's no test suite. A clean `npm run build`, plus a look at desktop and phone widths, is the check.
 
@@ -92,7 +90,6 @@ There's no test suite. A clean `npm run build`, plus a look at desktop and phone
 │   └── styles/global.css     # design tokens, grid and every style
 ├── public/
 │   ├── grantsnotes/          # prebuilt GrantsNotes app
-│   ├── presentations/        # Marp slide decks
 │   ├── _redirects            # retired /hero-association/ links go home
 │   ├── sw.js                 # removes the old Gatsby offline cache
 │   └── og.png, favicon.svg …
